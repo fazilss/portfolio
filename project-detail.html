@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Project · Fazila Bughari</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Project detail page for Fazila Bughari's portfolio." />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body id="top">
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html#top">
+        <span class="logo">FB</span>
+        <span class="brand-text">Fazila Bughari · Portfolio</span>
+      </a>
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects" class="active">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="container project-detail-main">
+    <section class="project-detail" data-animate="block">
+
+      <!-- Header -->
+      <div class="project-header">
+        <div class="project-header-text">
+          <p id="project-category" class="project-category"></p>
+          <h1 id="project-title" class="project-title"></h1>
+          <div id="project-tech-inline" class="project-tech-inline"></div>
+        </div>
+      </div>
+
+      <!-- Top action buttons -->
+      <div id="project-actions" class="project-actions">
+        <a id="project-github" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
+        <a id="project-slides" class="btn btn-secondary" target="_blank" rel="noopener">View Slides</a>
+        <a id="project-report" class="btn btn-secondary" target="_blank" rel="noopener">View Report</a>
+        <a id="project-certificate" class="btn btn-secondary" target="_blank" rel="noopener">View Certificate</a>
+      </div>
+
+      <!-- Body -->
+      <div class="project-body" data-animate="block">
+        <div id="project-readme" class="project-readme"></div>
+
+        <div id="project-links" class="project-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact">
+    <div class="container">
+      <div class="socials">
+        <a href="mailto:fazila.bughari@gmail.com">Email</a>
+        <a href="https://github.com/fazilss" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/fazila-bughari-509792272/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p style="margin-top: 8px;">
+        © <span id="year"></span> Fazila Bughari. Built with HTML, CSS &amp; JS.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+
+  <!-- PAGE LOGIC -->
+  <script>
+    function getQueryParam(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const id = getQueryParam("id");
+      const proj = typeof getProjectById === "function" ? getProjectById(id) : null;
+
+      const actionsBar = document.getElementById("project-actions");
+      const githubBtn = document.getElementById("project-github");
+      const slidesBtn = document.getElementById("project-slides");
+      const reportBtn = document.getElementById("project-report");
+      const certBtn = document.getElementById("project-certificate");
+
+      if (!proj) {
+        document.title = "Project not found · Fazila Bughari";
+        document.getElementById("project-title").textContent = "Project not found";
+        document.getElementById("project-readme").innerHTML =
+          "<p>The project you’re looking for doesn’t exist or the link is incorrect.</p>";
+        actionsBar.style.display = "none";
+        return;
+      }
+
+      document.title = proj.title + " · Fazila Bughari";
+      document.getElementById("project-title").textContent = proj.title;
+      document.getElementById("project-category").textContent = proj.category || "";
+
+      // Description
+      document.getElementById("project-readme").innerHTML =
+        proj.detailDescription || "<p>No detailed description available.</p>";
+
+      // Tech stack
+      const techInline = document.getElementById("project-tech-inline");
+      techInline.innerHTML = "";
+
+      (proj.techStack || []).forEach((t) => {
+        const pill = document.createElement("span");
+        pill.className = "pill pill-tech";
+        pill.textContent = t;
+        techInline.appendChild(pill);
+      });
+
+      // Links
+      const links = proj.links || {};
+
+      if (links.github && proj.type !== "work") githubBtn.href = links.github;
+      else githubBtn.style.display = "none";
+
+      if (links.slide) slidesBtn.href = links.slide;
+      else slidesBtn.style.display = "none";
+
+      if (links.report) reportBtn.href = links.report;
+      else reportBtn.style.display = "none";
+
+      if (links.certificate) certBtn.href = links.certificate;
+      else certBtn.style.display = "none";
+
+      if (!links.github && !links.slide && !links.report && !links.certificate) {
+        actionsBar.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
