@@ -341,7 +341,7 @@ const PROJECTS = [
       "Logistic Regression",
       "Streamlit",
     ],
-    links: { github: "https://github.com/fazilss/StrokePredictionModel", slide: "assets\Stroke-Prediction-Model-slides.pdf", report: "assets\Stroke-Prediction-Model-report.pdf" },
+    links: { github: "https://github.com/fazilss/StrokePredictionModel", slide: "assets/Stroke-Prediction-Model-slides.pdf", report: "assets/Stroke-Prediction-Model-report.pdf" },
   },
 
   /* -----------------------------------------
@@ -650,7 +650,7 @@ const PROJECTS = [
       "MySQL",
       "RAG (Ollama)",
     ],
-    links: { github: "https://github.com/fazilss/VeriFactBot", slide: "assets\VeriFact-Report.pdf", report: "" },
+    links: { github: "https://github.com/fazilss/VeriFactBot", slide: "assets/VeriFact-Report.pdf", report: "" },
   },
 
 
@@ -736,7 +736,7 @@ const PROJECTS = [
       "S3",
       "CloudWatch",
     ],
-    links: { github: "https://github.com/fazilss/SmartSwing", slide: "assets\SmartSwing-slides.pdf", report: "" },
+    links: { github: "https://github.com/fazilss/SmartSwing", slide: "assets/SmartSwing-slides.pdf", report: "" },
   },
 
   /* -----------------------------------------
